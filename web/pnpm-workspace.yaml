@@ -4,8 +4,10 @@ peerDependencyRules:
   allowedVersions:
     svelte-clerk>@sveltejs/kit: '3'
 overrides:
-  # GHSA-g3hv-75wg-m249 (ReDoS) in eslint's minimatch 10.
-  minimatch: '>=11.0.1'
+  # GHSA-g3hv-75wg-m249 (ReDoS) in minimatch 10, GHSA-3924-r96c-gp9w in 11.0.6-11.0.9.
+  minimatch: '>=11.0.10'
+  # GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f via eslint.
+  cross-spawn: '>=7.1.1'
 auditConfig:
   ignoreGhsas:
     # deepmerge prototype poisoning: no patched release, and older ones have worse prototype
