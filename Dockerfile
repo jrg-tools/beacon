@@ -13,7 +13,7 @@ COPY web ./
 RUN pnpm run build
 
 # A static musl binary (SQLite and TLS compiled in).
-FROM rust:1-alpine@sha256:8d0e82abfdf9a38071e07cabc5afba4ddbe077631a80e4e742a760c38beadc33 AS server
+FROM rust:1-alpine@sha256:18f976945a72e7862f00f6aa3b3c96e4abb0db4316dbb098498b0eb1b936c915 AS server
 RUN apk add --no-cache build-base cmake perl ca-certificates
 WORKDIR /src
 # Dependencies get their own layer (a stub main), so the CI layer cache keeps them until Cargo.lock changes.
