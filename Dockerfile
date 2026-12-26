@@ -2,7 +2,7 @@
 
 # The admin UI: a static SvelteKit build the Rust server serves (admin pages under /admin, the install page at /firmware).
 # Pinned by digest; bump the tag and digest together.
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS web
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS web
 WORKDIR /web
 # Node 25+ images no longer ship corepack: install it, then it reads pnpm's version from `packageManager`.
 RUN npm install -g corepack@latest && corepack enable
