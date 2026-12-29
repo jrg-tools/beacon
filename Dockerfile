@@ -2,7 +2,7 @@
 
 # The admin UI: a static SvelteKit build the Rust server serves (admin pages under /admin, the install page at /firmware).
 # Pinned by digest; bump the tag and digest together.
-FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS web
+FROM node:26.15.1-alpine3.25 AS web
 WORKDIR /web
 # Node 25+ images no longer ship corepack: install it, then it reads pnpm's version from `packageManager`.
 RUN npm install -g corepack@latest && corepack enable
@@ -13,7 +13,7 @@ COPY web ./
 RUN pnpm run build
 
 # A static musl binary (SQLite and TLS compiled in).
-FROM rust:1-alpine@sha256:1906bb6dd3d6de828a5b0707f06fb35c1f1de4e79c3bceb0193df54e7caa6d32 AS server
+FROM rust:1.101.0-alpine3.25 AS server
 RUN apk add --no-cache build-base cmake perl ca-certificates
 WORKDIR /src
 # Dependencies get their own layer (a stub main), so the CI layer cache keeps them until Cargo.lock changes.
